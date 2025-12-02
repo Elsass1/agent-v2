@@ -26,12 +26,10 @@ export async function runAgent(
     system: SYSTEM_PROMPT,
     tools,
     // stopWhen: stepCountIs(1), // one shot interaction. Stops after one step.
+    experimental_telemetry: {
+      isEnabled: true,
+      tracer: getTracer(),
+    },
   });
-  console.log(text);
-
-  toolCalls.forEach(async (tc) => {
-    const result = await executeTools(tc.toolName as any, tc.input);
-    console.log(result);
-  });
+  await Laminar.flush();
 }
-runAgent('Hello, what is the current date and time?');
