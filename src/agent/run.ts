@@ -138,9 +138,21 @@ export async function runAgent(
 
     const responseMessages = await result.response;
     messages.push(...responseMessages.messages);
+    reportTokenUsage();
+
+    let rejected = false;
 
     // for parallel tool calls, we need to execute them all at once
+
     for (const tc of toolCalls) {
+      const approved = await callbacks.onToolApproval(
+        tc.toolName as any,
+        tc.args
+      );
+      if (!approved) {
+        rejected = true;
+        break;
+      }
       const result = await executeTools(tc.toolName as any, tc.args);
       callbacks.onToolCallEnd(tc.toolName, result);
 
@@ -155,6 +167,10 @@ export async function runAgent(
           },
         ],
       });
+    }
+
+    if (rejected) {
+      break;
     }
   }
 
