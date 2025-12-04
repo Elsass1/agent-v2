@@ -70,7 +70,7 @@ The agent uses modern AI SDK patterns to:
 Clone, install dependencies, and build:
 
 ```bash
-git clone <[repository-url](https://github.com/Elsass1/agent-v2.git)>
+git clone https://github.com/Elsass1/agent-v2.git
 cd agents-v2
 npm install
 npm run build
